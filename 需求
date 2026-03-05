@@ -1,0 +1,124 @@
+# 图片网站需求文档
+
+## 1. 项目概述
+
+- **网站名称**：传道图库
+- **关键词**：图库、手机屏保、图片素材
+
+## 2. 技术栈
+
+- **框架**：Next.js
+
+## 3. 网站结构
+
+### 3.1 页面模块
+
+| 序号 | 页面名称 |
+|:---:|:---------|
+| 1 | 首页 |
+| 2 | 图库 |
+| 3 | 手机屏保 |
+| 4 | 图片素材 |
+| 5 | 关于我们 |
+| 6 | 联系我们 |
+| 7 | 登录 |
+| 8 | 注册 |
+| 9 | 我的账户 |
+| 10 | 我的订单 |
+| 11 | 我的收藏 |
+
+### 3.2 导航栏
+
+- 导航栏显示在页面左侧
+- 需添加：隐私政策、服务条款、友谊链接
+
+### 3.3 友谊链接
+
+| 序号 | 网站名称 | URL |
+|:---:|:---------|:----|
+| 1 | 免费图片处理 | https://mosaic.chdaoai.com/ |
+| 2 | iceBreakGame | https://www.icebreakgame.com/ |
+| 3 | 视频去水印 | https://www.removewatermarker.com/ |
+| 4 | PDF转换工具 | https://pdf.chdaoai.com/ |
+| 5 | 在线生成二维码 | https://qrcode.chdaoai.com/ |
+| 6 | NBA趣事 | https://www.zorezoro.com/ |
+| 7 | 视频转文字 | https://video2txt.zorezoro.com/ |
+| 8 | 图片去水印 | https://www.chdaoai.com |
+
+## 4. 功能要求
+
+### 4.1 首页瀑布流
+
+- 首页采用瀑布流布局展示图片
+- 滚动到底部时自动加载更多
+- 加载完毕后的处理方式
+
+### 4.2 SEO 优化
+
+- 页面需支持 SEO
+- 生成 favicon.ico 图标文件
+- 设置 Canonical 标签
+- 域名：https://image.chdaoai.com
+
+### 4.3 资源文件
+
+| 文件名 | 说明 | 存放位置 |
+|:-------|:-----|:---------|
+| ads.txt | 广告配置文件 | 根目录 |
+| robots.txt | 爬虫规则文件 | 根目录 |
+| sitemap.xml | 网站地图 | 根目录 |
+
+### 4.4 UI 设计
+
+- 美观、高端大气的界面设计
+- 响应式布局
+- 自适应布局
+- 跨设备兼容
+
+## 5. 数据库
+
+### 5.1 概述
+
+- 使用 Supabase 作为数据库
+- 配置文件：`.env.local`
+
+### 5.2 配置信息
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://qtgvnucqvwdwgbuqssqx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0Z3ZudWNxdndkd2didXFzc3F4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxNjc2NTEsImV4cCI6MjA3OTc0MzY1MX0.OAbdpejgwv92ZrAX_jsZpJlaMWniRsX2iM3uToaaSk8
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0Z3ZudWNxdndkd2didXFzc3F4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NDE2NzY1MSwiZXhwIjoyMDc5NzQzNjUxfQ.ZaMf8t-xM72zvNRYnTwSAznSDvrMDO1q7ajS5-Mzr0I
+```
+
+---
+
+> **注意**：请勿删除此需求文档文件
+
+
+
+
+-- 创建图片数据表的SQL脚本
+-- 表名: images
+-- 字段说明:
+-- id: 主键，自增
+-- original_src: 原始图片URL
+-- tencent_url: 上传到腾讯云后的URL
+-- alt: 图片的alt属性
+-- created_at: 创建时间
+
+CREATE TABLE IF NOT EXISTS images (
+    id BIGSERIAL PRIMARY KEY,
+    original_src TEXT NOT NULL,
+    tencent_url TEXT NOT NULL,
+    alt TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 创建索引以提高查询性能
+CREATE INDEX IF NOT EXISTS idx_images_created_at ON images(created_at DESC);
+
+-- 查看表结构
+-- SELECT * FROM images;
+
+
+

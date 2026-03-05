@@ -1,0 +1,121 @@
+图片从数据库获取，数据库配置如下：
+
+- 使用 Supabase 作为数据库
+- 配置文件：`.env.local`
+
+### 5.2 配置信息
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://qtgvnucqvwdwgbuqssqx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0Z3ZudWNxdndkd2didXFzc3F4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxNjc2NTEsImV4cCI6MjA3OTc0MzY1MX0.OAbdpejgwv92ZrAX_jsZpJlaMWniRsX2iM3uToaaSk8
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0Z3ZudWNxdndkd2didXFzc3F4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NDE2NzY1MSwiZXhwIjoyMDc5NzQzNjUxfQ.ZaMf8t-xM72zvNRYnTwSAznSDvrMDO1q7ajS5-Mzr0I
+```
+
+表结构如下：
+
+-- 创建图片数据表的SQL脚本
+-- 表名: images
+-- 字段说明:
+-- id: 主键，自增
+-- original_src: 原始图片URL
+-- tencent_url: 上传到腾讯云后的URL
+-- alt: 图片的alt属性
+-- created_at: 创建时间
+
+CREATE TABLE IF NOT EXISTS images (
+    id BIGSERIAL PRIMARY KEY,
+    original_src TEXT NOT NULL,
+    tencent_url TEXT NOT NULL,
+    alt TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+
+图片路径使用tencent_url字段，图片的alt属性使用alt字段，图片的创建时间使用created_at字段。
+
+然后显示在页面的图片右上方加上一个保存按钮，点击保存按钮后，将图片保存到本地.
+
+
+首页的图片从：id:1-4000,
+
+图库：4001-8000，
+手机屏保：8001-12000，
+图片素材：12001-最后的数据。
+
+请实现上面的需求。
+
+
+
+帮用户中心的这个菜单去掉，只需要登录与注册，
+登录后显示用户中心，我的收藏。我的订单菜单去掉，请修改。
+
+
+
+
+导航栏里面去掉用户中心的菜单，只需要登录与注册，登录后显示用户中心，我的收藏。我的订单菜单去掉，请修改。
+
+
+
+我的收藏，添加对应的表结构，把sql脚本保存到根目录下。
+
+然后在图片的右下方加上一个收藏按钮，请修改。
+
+
+
+
+把首页，图库，手机屏保，图片素材 这四个页面的底部的隐私政策等、版权、域名等全部都去掉，然后把版权加到左边的友情链接的下面即可。
+
+底部这些都去掉。
+隐私政策
+服务条款
+友谊链接
+© 2024 传道图库. All rights reserved. | 域名: image.chdaoai.com
+
+
+没明白我的意思吗？
+
+
+
+联系我们，将数据添加到contact_messages表中，表结构如下：
+id: 主键，自增
+name: 姓名
+email: 邮箱
+subject: 主题
+message: 留言内容
+created_at: 创建时间
+user_id: 用户ID(可以为空)。
+
+对应的表单的input的加上class="text-slate-700",
+请修改。
+
+
+
+我的收藏 页面从数据库获取，
+-- 创建收藏表的SQL脚本
+-- 表名: favorites
+-- 字段说明:
+-- id: 主键，自增
+-- user_id: 用户ID（关联supabase auth.users表）
+-- image_id: 图片ID（关联images表）
+-- created_at: 收藏时间
+
+CREATE TABLE IF NOT EXISTS favorites (
+    id BIGSERIAL PRIMARY KEY,
+    user_id UUID NOT NULL,
+    image_id BIGINT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    UNIQUE(user_id, image_id) -- 同一用户不能重复收藏同一图片
+);
+
+
+
+在所有页面加上google 统计代码如下：
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0ST3RDGV7V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0ST3RDGV7V');
+</script>

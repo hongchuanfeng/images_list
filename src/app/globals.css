@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* 覆盖 py-3 的默认间距 */
+.py-3 {
+  padding-block: calc(var(--spacing) * 2) !important;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +28,35 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 侧边栏打开时，主内容区需要向右偏移 */
+body.sidebar-open main {
+  margin-left: 256px;
+}
+
+/* 侧边栏按钮位置 */
+.sidebar-btn-closed {
+  left: 0px;
+}
+
+.sidebar-btn-open {
+  left: 256px;
+}
+
+/* 隐藏 devtools-indicator */
+#devtools-indicator,
+div[id*="devtools"],
+[class*="devtools"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 表单 placeholder 颜色跟 label 一样 */
+input::placeholder,
+textarea::placeholder {
+  color: #334155;
+  opacity: 1;
 }
