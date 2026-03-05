@@ -66,16 +66,20 @@ export async function GET(request: Request) {
     }
 
     // 格式化返回数据
-    const formattedFavorites = favorites?.map(fav => ({
-      id: fav.id,
-      created_at: fav.created_at,
-      image: fav.images ? {
-        id: fav.images.id,
-        url: fav.images.tencent_url,
-        alt: fav.images.alt,
-        created_at: fav.images.created_at
-      } : null
-    })) || [];
+    const formattedFavorites = favorites?.map(fav => {
+      // 处理 images 可能是数组或对象的情况
+      const imageData = Array.isArray(fav.images) ? fav.images[0] : fav.images;
+      return {
+        id: fav.id,
+        created_at: fav.created_at,
+        image: imageData ? {
+          id: imageData.id,
+          url: imageData.tencent_url,
+          alt: imageData.alt,
+          created_at: imageData.created_at
+        } : null
+      };
+    }) || [];
 
     return NextResponse.json({
       favorites: formattedFavorites
