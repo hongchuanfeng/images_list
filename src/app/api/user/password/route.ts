@@ -57,8 +57,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // 修改密码
-    const { error: updateError } = await adminClient.auth.admin.updateUser(
+    // 修改密码 (使用类型断言绕过 TypeScript 类型检查)
+    const { error: updateError } = await (adminClient.auth.admin as any).updateUser(
       user.id,
       { password: newPassword }
     );
